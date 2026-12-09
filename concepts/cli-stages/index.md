@@ -42,6 +42,7 @@ datashare stage run \
 | `--ocrTimeout` | `12h` | Limit for a single OCR run. |
 | `--parseTimeout` | `24h` | Limit for one document **and its whole embedded tree**. `0` disables it, with a warning. |
 | `--maxEmbedDepth` | `20` | How deep to descend into nested containers. `0` disables the guard. |
+| `--qrCodes` | `false` | Decode QR codes, Data Matrix, Aztec and PDF417 codes in images and add their values to the document text. See [QRCODES](qrcodes.md#decoding-qr-codes-during-indexing-instead). |
 | `--maxContentLength` | `20000000` | Text kept per document. Accepts `20M`. Longer text is truncated, the document is still indexed. |
 | `-l, --language` | detected | Forces the language instead of detecting it from the extracted text. |
 | `--charset` | JVM default | Encoding used for extracted text and metadata. |

@@ -77,6 +77,7 @@ These apply to every subcommand.
 | `--parseTimeout` | `24h` | Wall-clock limit for parsing one document, including its embedded tree. `0` disables it. |
 | `--maxContentLength` | `20000000` | Maximum extracted text kept per document. Accepts human-readable sizes like `20M`. Longer text is truncated, the document is still indexed. |
 | `--maxEmbedDepth` | `20` | How deep Datashare descends into nested containers. Deeper embedded documents are recorded but not parsed. `0` disables the guard. |
+| `--qrCodes` | `false` | Decode QR codes, Data Matrix, Aztec and PDF417 codes in images and add their values to the document text. For a project already indexed, use the [QRCODES](../../concepts/cli-stages/qrcodes.md) stage. |
 
 **`--ocr` versus `--ocrStrategy`.** These control two different things and the distinction matters:
 

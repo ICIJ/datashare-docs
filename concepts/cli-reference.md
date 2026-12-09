@@ -89,6 +89,7 @@ The options most often used with this subcommand:
 | `--parallelism` | CPU cores | Documents extracted concurrently |
 | `--maxContentLength` | `20000000` | Maximum extracted text kept per document |
 | `--maxEmbedDepth` | `20` | Maximum nesting depth of embedded documents |
+| `--qrCodes` | `false` | Decode QR codes in images and add their values to the document text |
 | `--nlpPipeline` | `CORENLP` | NER engine (`CORENLP`, `OPENNLP`, `EMAIL`, `SPACY`) |
 | `--searchQuery` | none | Restricts `ENQUEUEIDX`, in Datashare query syntax or as a raw Elasticsearch clause |
 | `--artifactDir` | none | Directory for the embedded document cache, required by `ARTIFACT` |

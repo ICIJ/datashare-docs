@@ -339,7 +339,7 @@ redis-cli -h redis DEL report:my-project
 
 ## Scenario 10: backfills on an existing index
 
-Three stages exist to enrich documents that are already indexed.
+Four stages exist to enrich documents that are already indexed.
 
 **Content type categories.** Documents indexed by an older version of Datashare may lack the `contentTypeCategory` field used by the file type filter:
 
@@ -376,6 +376,18 @@ datashare stage run --stages ENQUEUEIDX,LANGUAGE \
 ```
 
 Detection runs on the indexed content, so no file is re-read. Dropping `--searchQuery` re-detects the whole index, which costs one Elasticsearch read per document.
+
+**QR codes.** The `QRCODES` stage decodes the QR codes of images indexed without `--qrCodes`, and adds their values to the document text:
+
+```bash
+datashare stage run --stages ENQUEUEIDX,QRCODES \
+  --defaultProject my-project \
+  --searchQuery 'contentType:image* AND NOT _exists_:metadata.tika_metadata_qr_codes' \
+  --elasticsearchAddress http://elasticsearch:9200 \
+  --queueType REDIS --redisAddress redis://redis:6379
+```
+
+The query selects the images not decoded yet, so a rerun only picks up what is left. Add `--artifactDir` when attachments are cached, otherwise their parent file is parsed again. Images inside PDFs are not documents of their own, so this stage cannot reach them: decoding those needs a reindex with `--qrCodes true`.
 
 ## Find what is missing
 
