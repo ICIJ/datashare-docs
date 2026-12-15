@@ -124,6 +124,7 @@
 * [API keys](developers/api-keys.md)
 * [Backend](developers/backend/README.md)
   * [API](developers/backend/api.md)
+  * [Artifacts](developers/backend/artifacts.md)
   * [Database Schema](developers/backend/database.md)
   * [Write extensions](developers/backend/write-extensions.md)
 * [Frontend](developers/frontend/README.md)

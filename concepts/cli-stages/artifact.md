@@ -69,3 +69,4 @@ Artifacts are copies of embedded payloads, so a corpus dominated by mail attachm
 
 * [Scenario 10: backfills on an existing index](../../server-mode/indexing/scenarios.md#scenario-10-backfills-on-an-existing-index)
 * [ENQUEUEIDX](enqueueidx.md), which feeds this stage.
+* [Artifacts](../../developers/backend/artifacts.md), the on-disk layout and manifest format.
