@@ -89,10 +89,7 @@ The manifest deliberately does not record a "producer" name. A producer is defin
   },
   "structure": {
     "status": "complete",
-    "pages": {
-      "total": 12,
-      "pagination": { "type": "filesystem" }
-    },
+    "pages": { "total": 1 },
     "label": "Docling + VLM",
     "taskId": "extract-structure-88888888888888",
     "taskInput": { "pipeline": "docling", "version": "2.3.0", "ocr": "vlm", "tableMode": "accurate" },
@@ -138,14 +135,15 @@ A reader treats any status other than `complete`, or a missing entry, as *not fo
 
 For each type, a task:
 
-1. writes every page and every format of the type;
-2. then updates the type's entry in `manifest.json`, last and atomically, with `status: "complete"`.
+1. writes every page and every format of the type into a staging directory next to the type's directory;
+2. swaps the staging directory in place of the type's directory with atomic renames, which drops the previous run's files whole;
+3. then updates the type's entry in `manifest.json`, last and atomically, with `status: "complete"`.
 
 This gives:
 
 * **skip-if-current**: the task skips a document whose entry is `complete` with the same `taskInput`.
-* **regenerate-if-partial-or-stale**: no complete entry, or a different `taskInput` (new configuration or upgraded component), regenerates the whole type and overwrites it.
-* readers trust only `complete`, so a crash mid-run never exposes a half-written type.
+* **regenerate-if-partial-or-stale**: no complete entry, or a different `taskInput` (new configuration or upgraded component), regenerates the whole type and replaces it. Formats and page counts then come only from the new run, since none of the previous run's files survive the swap.
+* readers trust only `complete`, so a crash mid-run never exposes a half-written type, and the payload on disk is always one run whole, never a mix of two.
 
 ## Structure formats
 
@@ -179,7 +177,7 @@ Every route accepts `?routing=:routing` for embedded documents.
 A task **must**:
 
 * record the `taskInput` of its run;
-* write its pages and formats first, then its type's entry in `manifest.json` last, atomically and concurrency-safely, with `status: "complete"`;
+* write its pages and formats into a staging directory and swap it in whole, first, then its type's entry in `manifest.json` last, atomically and concurrency-safely, with `status: "complete"`;
 * only touch its own type's entry;
 * skip work when that entry is already `complete` with the same `taskInput`;
 * declare its pagination: `page-%d.<ext>` with 1-based contiguous numbering for `filesystem`, or one `content.<ext>` plus per-page `[start, end)` offsets for `byteRanges`.
